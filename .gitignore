@@ -13,3 +13,8 @@
 .externalNativeBuild
 .cxx
 local.properties
+# Python backend
+__pycache__/
+*.pyc
+backend/.venv/
+backend/codyssey.db
