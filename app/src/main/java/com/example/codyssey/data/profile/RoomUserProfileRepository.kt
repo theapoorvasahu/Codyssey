@@ -3,6 +3,10 @@ package com.example.codyssey.data.profile
 
 import com.example.codyssey.domain.UserProfileRepository
 import com.example.codyssey.model.UserProfile
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
 import javax.inject.Inject
 
 class RoomUserProfileRepository @Inject constructor(
@@ -42,6 +46,12 @@ class RoomUserProfileRepository @Inject constructor(
 
         userProfileDao.updateProfile(updatedProfile)
     }
+
+    override fun observeProfile(): Flow<UserProfile> =
+        userProfileDao.observeProfile()
+            .onStart { seedProfileIfNeeded() }   // create the profile first if missing
+            .filterNotNull()                     // skip the empty moment before that
+            .map { entity -> entity.toDomain() }
     private suspend fun seedProfileIfNeeded() {
         if (userProfileDao.getProfile() == null) {
             userProfileDao.insertProfile(
