@@ -9,4 +9,6 @@ interface LessonRepository {
     suspend fun getLesson(id: Int): Lesson?
 
     suspend fun completeLesson(id: Int)
+
+    suspend fun unlockLesson(id: Int)
 }

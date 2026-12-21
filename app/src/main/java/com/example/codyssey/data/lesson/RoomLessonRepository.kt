@@ -66,6 +66,13 @@ class RoomLessonRepository @Inject constructor(
         }
     }
 
+    override suspend fun unlockLesson(id: Int) {
+        val lesson = lessonDao.getLesson(id) ?: return
+        lessonDao.updateLesson(
+            lesson.copy(state = LessonState.Current)
+        )
+    }
+
     private suspend fun seedDatabaseIfNeeded() {
 
         if (lessonDao.getLessonCount() == 0) {

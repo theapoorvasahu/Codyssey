@@ -16,5 +16,13 @@ class CompleteLessonUseCase @Inject constructor(
 
         lessonRepository.completeLesson(lessonId)
         userProfileRepository.addXp(lesson.xpReward)
+
+        val nextLesson = lessonRepository.getLessons().firstOrNull {
+            it.roadmapNodeId == lesson.roadmapNodeId && it.state != LessonState.Completed
+        }
+
+        if (nextLesson != null) {
+            lessonRepository.unlockLesson(nextLesson.id)
+        }
     }
 }
