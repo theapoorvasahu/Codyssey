@@ -11,10 +11,12 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import com.example.codyssey.domain.usecase.CompleteLessonUseCase
 
 @HiltViewModel
 class LessonViewModel @Inject constructor(
-    private val repository: LessonRepository
+    private val repository: LessonRepository,
+    private val completeLessonUseCase: CompleteLessonUseCase
 ) : ViewModel() {
 
     private val _uiState =
@@ -44,7 +46,7 @@ class LessonViewModel @Inject constructor(
 
         viewModelScope.launch {
 
-            repository.completeLesson(id)
+            completeLessonUseCase(id)
 
             loadLessons()
 
