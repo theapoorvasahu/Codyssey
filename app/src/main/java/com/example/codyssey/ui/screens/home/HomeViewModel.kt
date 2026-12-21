@@ -10,11 +10,13 @@ import com.example.codyssey.domain.UserProfileRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import com.example.codyssey.domain.usecase.CompleteLessonUseCase
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     private val questRepository: QuestRepository,
-    private val userProfileRepository: UserProfileRepository
+    private val userProfileRepository: UserProfileRepository,
+    private val completeLessonUseCase: CompleteLessonUseCase
 ) : ViewModel() {
 
     init {
@@ -42,5 +44,18 @@ class HomeViewModel @Inject constructor(
 
     fun reset() {
         loadHome()
+    }
+
+    fun completeLesson(
+        lessonId: Int
+    ) {
+        viewModelScope.launch {
+
+            completeLessonUseCase(
+                lessonId
+            )
+
+            loadHome()
+        }
     }
 }

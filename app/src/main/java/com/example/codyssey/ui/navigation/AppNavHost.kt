@@ -13,12 +13,15 @@ import com.example.codyssey.ui.screens.profile.ProfileScreen
 import com.example.codyssey.ui.screens.projects.ProjectsScreen
 import com.example.codyssey.ui.screens.welcome.WelcomeScreen
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.example.codyssey.ui.screens.journey.JourneyViewModel
+
 @Composable
 fun AppNavHost(
     navController: NavHostController,
     innerPadding: PaddingValues
 ){
     val lessonViewModel: LessonViewModel = hiltViewModel()
+    val journeyViewModel: JourneyViewModel = hiltViewModel()
     NavHost(
         navController = navController,
         startDestination = Screen.Welcome.route
@@ -43,7 +46,7 @@ fun AppNavHost(
         composable(Screen.Journey.route) {
             JourneyScreen(
                 navController = navController,
-                lessonViewModel = lessonViewModel,
+                journeyViewModel = journeyViewModel,
                 innerPadding = innerPadding
             )
         }

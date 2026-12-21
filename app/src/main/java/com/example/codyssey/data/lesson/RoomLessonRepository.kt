@@ -2,6 +2,7 @@ package com.example.codyssey.data.lesson
 
 import com.example.codyssey.domain.LessonRepository
 import com.example.codyssey.domain.QuestRepository
+import com.example.codyssey.domain.RoadmapNodeRepository
 import com.example.codyssey.domain.UserProfileRepository
 import com.example.codyssey.model.Lesson
 import com.example.codyssey.model.LessonState
@@ -10,7 +11,7 @@ import javax.inject.Inject
 
 class RoomLessonRepository @Inject constructor(
     private val lessonDao: LessonDao,
-    private val questRepository: QuestRepository,
+    private val roadmapNodeRepository: RoadmapNodeRepository,
     private val userProfileRepository: UserProfileRepository
 ) : LessonRepository {
 
@@ -41,33 +42,27 @@ class RoomLessonRepository @Inject constructor(
 
         lessonDao.updateLesson(updatedLesson)
 
+
         userProfileRepository.recordLessonCompleted()
 
-        val questLessons = lessonDao.getLessonsForQuest(
-            lesson.questId
+        val nodeLessons = lessonDao.getLessonsForRoadmapNode(
+            lesson.roadmapNodeId
         )
 
-        val allCompleted = questLessons.all {
+        val allCompleted = nodeLessons.all {
             it.state == LessonState.Completed
         }
 
         if (allCompleted) {
 
-            questRepository.completeQuest(
-                lesson.questId
+            roadmapNodeRepository.completeRoadmapNode(
+                lesson.roadmapNodeId
             )
 
-            questRepository.unlockQuest(
-                lesson.questId + 1
+            roadmapNodeRepository.unlockRoadmapNode(
+                lesson.roadmapNodeId + 1
             )
 
-            val quest = questRepository.getQuest(
-                lesson.questId
-            ) ?: return
-
-            userProfileRepository.addXp(
-                quest.xpReward
-            )
         }
     }
 

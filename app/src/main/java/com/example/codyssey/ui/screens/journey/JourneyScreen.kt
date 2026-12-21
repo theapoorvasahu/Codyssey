@@ -27,21 +27,23 @@ import androidx.navigation.compose.rememberNavController
 import com.example.codyssey.model.LessonState
 import com.example.codyssey.ui.components.JourneyPath
 import com.example.codyssey.ui.components.RoadmapNode
-import com.example.codyssey.ui.screens.lesson.LessonViewModel
 import com.example.codyssey.ui.theme.CodysseyTheme
 import com.example.codyssey.ui.navigation.Screen
 import androidx.compose.runtime.collectAsState
+import androidx.hilt.navigation.compose.hiltViewModel
+import com.example.codyssey.ui.screens.journey.JourneyViewModel
 
 @Composable
 fun JourneyScreen(
     navController: NavHostController,
-    lessonViewModel: LessonViewModel,
+    journeyViewModel: JourneyViewModel,
     innerPadding: PaddingValues,
     modifier: Modifier = Modifier
 ){
 
 
-    val uiState = lessonViewModel.uiState.collectAsState().value
+    val uiState =
+        journeyViewModel.uiState.collectAsState().value
 
     val nodeCenters = remember {
         mutableStateListOf<Offset>()
@@ -79,7 +81,7 @@ fun JourneyScreen(
                 )
             }
 
-            itemsIndexed(uiState.lessons) { index, lesson ->
+            itemsIndexed(uiState.roadmapNodes) { index, roadmapNode ->
 
                 Box(
                     modifier = Modifier
@@ -108,13 +110,12 @@ fun JourneyScreen(
                                 nodeCenters.add(center)
                             }
                         },
-                        title = lesson.title,
-                        state = lesson.state,
+                        title = roadmapNode.title,
+                        state = roadmapNode.state,
                         onClick = {
-                            if (lesson.state == LessonState.Current) {
-                                navController.navigate(
-                                    Screen.Lesson.createRoute(lesson.id)
-                                )
+                            if (roadmapNode.state == LessonState.Current) {
+
+                                // TODO
                             }
                         }
                     )
@@ -131,10 +132,10 @@ fun JourneyScreen(
 fun JourneyScreenPreview() {
     CodysseyTheme {
         val navController = rememberNavController()
-        val lessonViewModel: LessonViewModel = viewModel()
+        val journeyViewModel: JourneyViewModel = hiltViewModel()
         JourneyScreen(
             navController = navController,
-            lessonViewModel = lessonViewModel,
+            journeyViewModel = journeyViewModel,
             innerPadding = PaddingValues()
         )
     }

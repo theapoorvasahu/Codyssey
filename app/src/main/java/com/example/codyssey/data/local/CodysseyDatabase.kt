@@ -9,13 +9,18 @@ import com.example.codyssey.data.profile.UserProfileDao
 import com.example.codyssey.data.profile.UserProfileEntity
 import com.example.codyssey.data.quest.QuestDao
 import com.example.codyssey.data.quest.QuestEntity
+import com.example.codyssey.data.roadmapnode.RoadmapNodeDao
+import com.example.codyssey.data.roadmapnode.RoadmapNodeEntity
 
 
 @Database(
-    entities = [LessonEntity::class,
+    entities = [
+        LessonEntity::class,
+        QuestEntity::class,
         UserProfileEntity::class,
-        QuestEntity::class],
-    version = 2
+        RoadmapNodeEntity::class
+    ],
+    version = 3
 )
 @TypeConverters(LessonStateConverter::class)
 abstract class CodysseyDatabase : RoomDatabase() {
@@ -25,4 +30,6 @@ abstract class CodysseyDatabase : RoomDatabase() {
     abstract fun userProfileDao(): UserProfileDao
 
     abstract fun questDao(): QuestDao
+
+    abstract fun roadmapNodeDao(): RoadmapNodeDao
 }

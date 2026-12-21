@@ -26,13 +26,8 @@ interface LessonDao {
         lessons: List<LessonEntity>
     )
 
-    @Query("""
-    SELECT * FROM lessons
-    WHERE questId = :questId
-    ORDER BY id
-""")
-    suspend fun getLessonsForQuest(
-        questId: Int
+    @Query("SELECT * FROM lessons WHERE roadmapNodeId = :roadmapNodeId")
+    suspend fun getLessonsForRoadmapNode(
+        roadmapNodeId: Int
     ): List<LessonEntity>
-
 }

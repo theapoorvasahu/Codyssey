@@ -25,7 +25,7 @@ class LessonViewModel @Inject constructor(
     val uiState: StateFlow<LessonUiState> =
         _uiState.asStateFlow()
 
-    init {
+    private fun loadLessons() {
 
         viewModelScope.launch {
 
@@ -35,7 +35,10 @@ class LessonViewModel @Inject constructor(
                 )
 
         }
+    }
 
+    init {
+        loadLessons()
     }
     fun completeLesson(id: Int) {
 
@@ -43,10 +46,7 @@ class LessonViewModel @Inject constructor(
 
             repository.completeLesson(id)
 
-            _uiState.value =
-                _uiState.value.copy(
-                    lessons = repository.getLessons()
-                )
+            loadLessons()
 
         }
 

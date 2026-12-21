@@ -17,6 +17,7 @@ import com.example.codyssey.ui.components.ProgressSummaryCard
 import com.example.codyssey.ui.components.QuestCard
 import com.example.codyssey.ui.theme.CodysseyTheme
 import androidx.compose.foundation.lazy.items
+import androidx.hilt.navigation.compose.hiltViewModel
 
 
 @Composable
@@ -25,7 +26,7 @@ fun HomeScreen(
     modifier: Modifier = Modifier
 ) {
 
-    val viewModel: HomeViewModel = viewModel()
+    val viewModel: HomeViewModel = hiltViewModel()
     val uiState = viewModel.uiState
 
     LazyColumn(

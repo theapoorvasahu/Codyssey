@@ -36,7 +36,7 @@ fun ProfileHeader(
             contentAlignment = Alignment.Center
         ) {
             Text(
-                text = name.first().toString(),
+                text = name.firstOrNull()?.uppercase() ?: "?",
                 style = MaterialTheme.typography.displaySmall,
                 color = MaterialTheme.colorScheme.onPrimary
             )
@@ -57,7 +57,10 @@ fun ProfileHeader(
         )
 
         LinearProgressIndicator(
-            progress = { xp.toFloat() / nextLevelXp },
+            progress = {
+                if (nextLevelXp == 0) 0f
+                else xp.toFloat() / nextLevelXp
+            },
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 24.dp)

@@ -5,50 +5,80 @@ import com.example.codyssey.model.LessonState
 
 object LessonSeedData {
 
-    val defaultLessons = listOf<Lesson>(
+    val defaultLessons = listOf(
+
+// ---------- Variables ----------
         Lesson(
             id = 1,
-            questId = 1,
-            title = "Variables",
-            content = "Learn Kotlin variables.",
+            roadmapNodeId = 1,
+            title = "Introduction to Variables",
+            content = "Learn what variables are and how to declare them.",
             xpReward = 5,
-            state = LessonState.Completed
+            state = LessonState.Current
         ),
 
         Lesson(
             id = 2,
-            questId = 1,
-            title = "Functions",
-            content = "Learn Kotlin functions.",
+            roadmapNodeId = 1,
+            title = "val vs var",
+            content = "Understand mutable and immutable variables.",
             xpReward = 5,
-            state = LessonState.Current
-        ),
-        Lesson(
-            id = 3,
-            questId = 2,
-            title = "OOP",
-            content = "Learn Kotlin classes and objects.",
-            xpReward = 10,
             state = LessonState.Locked
         ),
 
         Lesson(
+            id = 3,
+            roadmapNodeId = 1,
+            title = "Variable Practice",
+            content = "Solve a few practice examples.",
+            xpReward = 10,
+            state = LessonState.Locked
+        ),
+        // ---------- Functions ----------
+        Lesson(
             id = 4,
-            questId = 2,
-            title = "Collections",
-            content = "Learn Lists, Sets and Maps.",
+            roadmapNodeId = 2,
+            title = "Creating Functions",
+            content = "Learn how to declare functions.",
             xpReward = 10,
             state = LessonState.Locked
         ),
 
         Lesson(
             id = 5,
-            questId = 2,
-            title = "Coroutines",
-            content = "Learn asynchronous programming.",
+            roadmapNodeId = 2,
+            title = "Function Parameters",
+            content = "Understand parameters and return types.",
+            xpReward = 10,
+            state = LessonState.Locked
+        ),
+
+        // ---------- OOP ----------
+        Lesson(
+            id = 6,
+            roadmapNodeId = 3,
+            title = "Classes",
+            content = "Learn Kotlin classes.",
             xpReward = 15,
+            state = LessonState.Locked
+        ),
+
+        Lesson(
+            id = 7,
+            roadmapNodeId = 3,
+            title = "Objects",
+            content = "Understand object creation.",
+            xpReward = 15,
+            state = LessonState.Locked
+        ),
+
+        Lesson(
+            id = 8,
+            roadmapNodeId = 3,
+            title = "Constructors",
+            content = "Primary and secondary constructors.",
+            xpReward = 20,
             state = LessonState.Locked
         )
     )
-
 }

@@ -12,12 +12,19 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import com.example.codyssey.data.local.CodysseyDatabase
 import com.example.codyssey.data.lesson.LessonDao
 import com.example.codyssey.data.lesson.RoomLessonRepository
+import com.example.codyssey.data.network.HttpClientFactory
 import com.example.codyssey.data.profile.RoomUserProfileRepository
 import com.example.codyssey.data.profile.UserProfileDao
 import com.example.codyssey.data.quest.QuestDao
 import com.example.codyssey.data.quest.RoomQuestRepository
+import com.example.codyssey.data.roadmapnode.RoadmapNodeDao
+import com.example.codyssey.data.roadmapnode.RoomRoadmapNodeRepository
 import com.example.codyssey.domain.QuestRepository
+import com.example.codyssey.domain.RoadmapNodeRepository
 import com.example.codyssey.domain.UserProfileRepository
+import io.ktor.client.HttpClient
+import com.example.codyssey.data.post.NetworkPostRepository
+import com.example.codyssey.domain.PostRepository
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -80,5 +87,35 @@ object AppModule {
         database: CodysseyDatabase
     ): QuestDao {
         return database.questDao()
+    }
+
+    @Provides
+    @Singleton
+    fun provideRoadmapNodeDao(
+        database: CodysseyDatabase
+    ): RoadmapNodeDao {
+        return database.roadmapNodeDao()
+    }
+
+    @Provides
+    @Singleton
+    fun provideRoadmapNodeRepository(
+        repository: RoomRoadmapNodeRepository
+    ): RoadmapNodeRepository {
+        return repository
+    }
+
+    @Provides
+    @Singleton
+    fun provideHttpClient(): HttpClient {
+        return HttpClientFactory.create()
+    }
+
+    @Provides
+    @Singleton
+    fun providePostRepository(
+        repository: NetworkPostRepository
+    ): PostRepository {
+        return repository
     }
 }

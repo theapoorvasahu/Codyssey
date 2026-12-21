@@ -10,7 +10,7 @@ data class LessonEntity(
     @PrimaryKey
     val id: Int,
 
-    val questId: Int,
+    val roadmapNodeId: Int,
 
     val title: String,
 

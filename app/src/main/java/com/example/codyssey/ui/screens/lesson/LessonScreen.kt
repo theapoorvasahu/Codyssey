@@ -27,7 +27,7 @@ fun LessonScreen(
 ){
 
     val uiState = lessonViewModel.uiState.collectAsState().value
-    val lesson = uiState.lessons.find { it.id == lessonId }
+    val lesson = lessonViewModel.getLesson(lessonId)
 
     LazyColumn(
         modifier = modifier
