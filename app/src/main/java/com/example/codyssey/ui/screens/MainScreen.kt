@@ -20,7 +20,7 @@ fun MainScreen() {
                     currentRoute = currentRoute,
                     onItemClick = { item ->
                         navController.navigate(item.route) {
-                            popUpTo(navController.graph.startDestinationId) {
+                            popUpTo(Screen.Home.route) {
                                 saveState = true
                             }
                             launchSingleTop = true

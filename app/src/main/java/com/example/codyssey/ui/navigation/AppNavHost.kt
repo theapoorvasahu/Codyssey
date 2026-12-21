@@ -45,7 +45,9 @@ fun AppNavHost(
         }
         composable(Screen.Journey.route) {
             JourneyScreen(
-                navController = navController,
+                onLessonClick = { lessonId ->
+                    navController.navigate(Screen.Lesson.createRoute(lessonId))
+                },
                 journeyViewModel = journeyViewModel,
                 innerPadding = innerPadding
             )

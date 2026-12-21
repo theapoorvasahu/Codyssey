@@ -32,10 +32,12 @@ import com.example.codyssey.ui.navigation.Screen
 import androidx.compose.runtime.collectAsState
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.codyssey.ui.screens.journey.JourneyViewModel
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 
 @Composable
 fun JourneyScreen(
-    navController: NavHostController,
+    onLessonClick: (Int) -> Unit,
     journeyViewModel: JourneyViewModel,
     innerPadding: PaddingValues,
     modifier: Modifier = Modifier
@@ -44,6 +46,8 @@ fun JourneyScreen(
 
     val uiState =
         journeyViewModel.uiState.collectAsState().value
+
+    val scope = rememberCoroutineScope()
 
     val nodeCenters = remember {
         mutableStateListOf<Offset>()
@@ -115,7 +119,12 @@ fun JourneyScreen(
                         onClick = {
                             if (roadmapNode.state == LessonState.Current) {
 
-                                // TODO
+                                scope.launch {
+                                    val lessonId = journeyViewModel.getNextLessonId(roadmapNode.id)
+                                    if (lessonId != null) {
+                                        onLessonClick(lessonId)
+                                    }
+                                }
                             }
                         }
                     )
@@ -127,16 +136,3 @@ fun JourneyScreen(
 
 
 
-@Preview(showBackground = true)
-@Composable
-fun JourneyScreenPreview() {
-    CodysseyTheme {
-        val navController = rememberNavController()
-        val journeyViewModel: JourneyViewModel = hiltViewModel()
-        JourneyScreen(
-            navController = navController,
-            journeyViewModel = journeyViewModel,
-            innerPadding = PaddingValues()
-        )
-    }
-}
