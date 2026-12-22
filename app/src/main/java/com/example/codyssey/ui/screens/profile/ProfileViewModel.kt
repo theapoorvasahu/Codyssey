@@ -4,10 +4,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.codyssey.domain.UserProfileRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 
 @HiltViewModel
@@ -16,27 +16,7 @@ class ProfileViewModel @Inject constructor(
     private val repository: UserProfileRepository
 
 ) : ViewModel() {
-
-    private val _uiState =
-        MutableStateFlow(ProfileUiState())
-
-    val uiState: StateFlow<ProfileUiState> =
-        _uiState.asStateFlow()
-
-    init {
-        loadProfile()
-    }
-
-    private fun loadProfile() {
-
-        viewModelScope.launch {
-
-            val profile = repository.getProfile()
-
-            _uiState.value = ProfileUiState(
-                isLoading = false,
-                profile = profile
-            )
-        }
-    }
+    val uiState: StateFlow<ProfileUiState> = repository.observeProfile()
+        .map { profile -> ProfileUiState(isLoading = false, profile = profile) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ProfileUiState())
 }

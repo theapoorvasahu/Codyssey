@@ -1,6 +1,7 @@
 package com.example.codyssey.domain
 
 import com.example.codyssey.model.Quest
+import kotlinx.coroutines.flow.Flow
 
 interface QuestRepository {
 
@@ -11,4 +12,6 @@ interface QuestRepository {
     suspend fun unlockQuest(id: Int)
 
     suspend fun completeQuest(id: Int)
+
+    fun observeQuests(): Flow<List<Quest>>
 }
