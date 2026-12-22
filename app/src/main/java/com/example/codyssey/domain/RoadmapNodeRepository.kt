@@ -1,6 +1,7 @@
 package com.example.codyssey.domain
 
 import com.example.codyssey.model.RoadmapNode
+import kotlinx.coroutines.flow.Flow
 
 interface RoadmapNodeRepository {
 
@@ -17,4 +18,6 @@ interface RoadmapNodeRepository {
     suspend fun unlockRoadmapNode(
         id: Int
     )
+
+    fun observeRoadmapNodes(): Flow<List<RoadmapNode>>
 }

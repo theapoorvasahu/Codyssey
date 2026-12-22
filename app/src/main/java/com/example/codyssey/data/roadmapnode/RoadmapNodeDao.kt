@@ -5,12 +5,16 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface RoadmapNodeDao {
 
     @Query("SELECT * FROM roadmap_nodes")
     suspend fun getRoadmapNodes(): List<RoadmapNodeEntity>
+
+    @Query("SELECT * FROM roadmap_nodes")
+    fun observeRoadmapNodes(): Flow<List<RoadmapNodeEntity>>
 
     @Query("SELECT * FROM roadmap_nodes WHERE id = :id")
     suspend fun getRoadmapNode(id: Int): RoadmapNodeEntity?

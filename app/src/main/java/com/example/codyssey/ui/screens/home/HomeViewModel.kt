@@ -1,16 +1,17 @@
 package com.example.codyssey.ui.screens.home
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.codyssey.domain.QuestRepository
 import com.example.codyssey.domain.UserProfileRepository
+import com.example.codyssey.domain.usecase.CompleteLessonUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-import com.example.codyssey.domain.usecase.CompleteLessonUseCase
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
@@ -19,32 +20,12 @@ class HomeViewModel @Inject constructor(
     private val completeLessonUseCase: CompleteLessonUseCase
 ) : ViewModel() {
 
-    init {
-        loadHome()
-    }
-
-    private fun loadHome() {
-        viewModelScope.launch {
-
-            val quests = questRepository.getQuests()
-            val profile = userProfileRepository.getProfile()
-
-            uiState = uiState.copy(
-                quests = quests,
-                xp = profile.xp,
-                streak = profile.streak
-            )
-        }
-    }
-
-    var uiState by mutableStateOf(HomeUiState())
-        private set
-
-
-
-    fun reset() {
-        loadHome()
-    }
+    val uiState: StateFlow<HomeUiState> = combine(
+        questRepository.observeQuests(),
+        userProfileRepository.observeProfile()
+    ) { quests, profile ->
+        HomeUiState(quests = quests, xp = profile.xp, streak = profile.streak)
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())
 
     fun completeLesson(
         lessonId: Int
@@ -54,8 +35,6 @@ class HomeViewModel @Inject constructor(
             completeLessonUseCase(
                 lessonId
             )
-
-            loadHome()
         }
     }
 }

@@ -3,6 +3,9 @@ package com.example.codyssey.data.roadmapnode
 import com.example.codyssey.domain.RoadmapNodeRepository
 import com.example.codyssey.model.LessonState
 import com.example.codyssey.model.RoadmapNode
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
 import javax.inject.Inject
 
 class RoomRoadmapNodeRepository @Inject constructor(
@@ -17,6 +20,10 @@ class RoomRoadmapNodeRepository @Inject constructor(
             it.toRoadmapNode()
         }
     }
+
+    override fun observeRoadmapNodes(): Flow<List<RoadmapNode>> = dao.observeRoadmapNodes()
+        .onStart { seedDatabaseIfNeeded() }
+        .map { entities -> entities.map { it.toRoadmapNode() } }
 
     override suspend fun getRoadmapNode(id: Int) =
         dao.getRoadmapNode(id)?.toRoadmapNode()
