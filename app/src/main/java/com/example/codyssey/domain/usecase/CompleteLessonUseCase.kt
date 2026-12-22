@@ -1,15 +1,17 @@
 package com.example.codyssey.domain.usecase
 
 import com.example.codyssey.domain.LessonRepository
-import javax.inject.Inject
+import com.example.codyssey.domain.QuestRepository
+import com.example.codyssey.domain.RoadmapNodeRepository
 import com.example.codyssey.domain.UserProfileRepository
 import com.example.codyssey.model.LessonState
-import com.example.codyssey.domain.RoadmapNodeRepository
+import javax.inject.Inject
 
 class CompleteLessonUseCase @Inject constructor(
     private val lessonRepository: LessonRepository,
     private val userProfileRepository: UserProfileRepository,
-    private val roadmapNodeRepository: RoadmapNodeRepository
+    private val roadmapNodeRepository: RoadmapNodeRepository,
+    private val questRepository: QuestRepository
 ) {
     suspend operator fun invoke(lessonId: Int) {
         val lesson = lessonRepository.getLesson(lessonId) ?: return
@@ -30,6 +32,13 @@ class CompleteLessonUseCase @Inject constructor(
             val nextNodeId = lesson.roadmapNodeId + 1
 
             roadmapNodeRepository.completeRoadmapNode(lesson.roadmapNodeId)
+            val node = roadmapNodeRepository.getRoadmapNode(lesson.roadmapNodeId) ?: return
+
+            val questNodes = roadmapNodeRepository.getRoadmapNodes().filter { it.questId == node.questId }
+
+            if (questNodes.all { it.state == LessonState.Completed }) {
+                questRepository.completeQuest(node.questId)
+            }
             roadmapNodeRepository.unlockRoadmapNode(nextNodeId)
 
             val firstLesson = lessonRepository.getLessons().firstOrNull {

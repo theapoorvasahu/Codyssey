@@ -19,6 +19,7 @@ import com.example.codyssey.ui.theme.CodysseyTheme
 fun QuestCard(
     title: String,
     description: String,
+    completed: Boolean,
     modifier: Modifier = Modifier,
     onContinue: () -> Unit
 ) {
@@ -41,9 +42,10 @@ fun QuestCard(
             Spacer(Modifier.height(16.dp))
             Button(
                 onClick = onContinue,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                enabled = !completed
             ) {
-                Text("Continue")
+                Text(if (completed) "Completed" else "Continue")
             }
         }
     }
@@ -55,7 +57,8 @@ fun QuestCardPreview() {
         QuestCard(
             title = "Complete Kotlin Functions",
             description = "Finish today's lesson",
-            onContinue = {}
+            onContinue = {},
+            completed = false
         )
     }
 }

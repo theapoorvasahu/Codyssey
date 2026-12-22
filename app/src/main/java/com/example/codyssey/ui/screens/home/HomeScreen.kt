@@ -64,7 +64,8 @@ fun HomeScreen(
             QuestCard(
                 title = quest.title,
                 description = quest.description,
-                onContinue = {  }
+                onContinue = {  },
+                completed = quest.completed
             )
 
         }
