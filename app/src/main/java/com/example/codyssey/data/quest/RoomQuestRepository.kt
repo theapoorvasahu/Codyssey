@@ -2,7 +2,10 @@ package com.example.codyssey.data.quest
 
 import com.example.codyssey.domain.QuestRepository
 import com.example.codyssey.model.Quest
-import jakarta.inject.Inject
+import javax.inject.Inject
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
 
 
 class RoomQuestRepository @Inject constructor(
@@ -50,4 +53,9 @@ class RoomQuestRepository @Inject constructor(
     override suspend fun getQuest(id: Int): Quest? {
         return questDao.getQuest(id)?.toQuest()
     }
+
+    override fun observeQuests(): Flow<List<Quest>> =
+        questDao.observeQuests()
+            .onStart { seedDatabaseIfNeeded() }
+            .map { entities -> entities.map { it.toQuest() }  }
 }
