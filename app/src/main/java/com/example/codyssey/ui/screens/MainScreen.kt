@@ -19,7 +19,7 @@ fun MainScreen() {
                 BottomBar(
                     currentRoute = currentRoute,
                     onItemClick = { item ->
-                        navController.navigate(item.route) {
+                        navController.navigate(item.route.substringBefore("?")) {
                             popUpTo(Screen.Home.route) {
                                 saveState = true
                             }

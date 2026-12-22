@@ -1,5 +1,6 @@
 package com.example.codyssey.ui.screens.journey
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.codyssey.domain.LessonRepository
@@ -15,10 +16,12 @@ import javax.inject.Inject
 @HiltViewModel
 class JourneyViewModel @Inject constructor(
     private val repository: RoadmapNodeRepository,
-    private val lessonRepository: LessonRepository
+    private val lessonRepository: LessonRepository,
+    savedStateHandle: SavedStateHandle
 ) : ViewModel() {
+    private val questId: Int = savedStateHandle["questId"] ?: 1
 
-    val uiState: StateFlow<JourneyUiState> = repository.observeRoadmapNodes()
+    val uiState: StateFlow<JourneyUiState> = repository.observeRoadmapNodes(questId)
         .map { nodes -> JourneyUiState(roadmapNodes = nodes) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), JourneyUiState())
 

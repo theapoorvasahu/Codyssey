@@ -21,7 +21,7 @@ class RoomRoadmapNodeRepository @Inject constructor(
         }
     }
 
-    override fun observeRoadmapNodes(): Flow<List<RoadmapNode>> = dao.observeRoadmapNodes()
+    override fun observeRoadmapNodes(questId: Int): Flow<List<RoadmapNode>> = dao.observeRoadmapNodes(questId)
         .onStart { seedDatabaseIfNeeded() }
         .map { entities -> entities.map { it.toRoadmapNode() } }
 

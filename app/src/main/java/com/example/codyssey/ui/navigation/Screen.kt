@@ -9,7 +9,11 @@ sealed class Screen(
 
     data object Home : Screen("home")
 
-    data object Journey : Screen("journey")
+    data object Journey : Screen("journey?questId={questId}") {
+        fun createRoute(questId: Int): String {
+            return "journey?questId=$questId"
+        }
+    }
 
     data object Profile : Screen("profile")
 

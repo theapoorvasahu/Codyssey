@@ -19,5 +19,5 @@ interface RoadmapNodeRepository {
         id: Int
     )
 
-    fun observeRoadmapNodes(): Flow<List<RoadmapNode>>
+    fun observeRoadmapNodes(questId: Int): Flow<List<RoadmapNode>>
 }

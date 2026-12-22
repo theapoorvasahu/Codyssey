@@ -13,8 +13,8 @@ interface RoadmapNodeDao {
     @Query("SELECT * FROM roadmap_nodes")
     suspend fun getRoadmapNodes(): List<RoadmapNodeEntity>
 
-    @Query("SELECT * FROM roadmap_nodes")
-    fun observeRoadmapNodes(): Flow<List<RoadmapNodeEntity>>
+    @Query("SELECT * FROM roadmap_nodes WHERE questId = :questId")
+    fun observeRoadmapNodes(questId: Int): Flow<List<RoadmapNodeEntity>>
 
     @Query("SELECT * FROM roadmap_nodes WHERE id = :id")
     suspend fun getRoadmapNode(id: Int): RoadmapNodeEntity?
