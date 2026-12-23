@@ -24,6 +24,7 @@ import com.example.codyssey.ui.theme.CodysseyTheme
 @Composable
 fun HomeScreen(
     innerPadding: PaddingValues,
+    onQuestClick: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
 
@@ -64,7 +65,7 @@ fun HomeScreen(
             QuestCard(
                 title = quest.title,
                 description = quest.description,
-                onContinue = {  },
+                onContinue = { onQuestClick(quest.id) },
                 completed = quest.completed
             )
 
@@ -72,13 +73,3 @@ fun HomeScreen(
     }
 }
 
-
-@Preview(showBackground = true)
-@Composable
-fun HomeScreenPreview() {
-    CodysseyTheme {
-        HomeScreen(
-            innerPadding = PaddingValues()
-        )
-    }
-}

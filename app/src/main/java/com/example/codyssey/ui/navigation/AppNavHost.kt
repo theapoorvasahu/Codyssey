@@ -42,7 +42,10 @@ fun AppNavHost(
         }
         composable(Screen.Home.route) {
             HomeScreen(
-                innerPadding = innerPadding
+                innerPadding = innerPadding,
+                onQuestClick = { questId ->
+                    navController.navigate(Screen.Journey.createRoute(questId))
+                }
             )
         }
 
