@@ -3,6 +3,7 @@ package com.example.codyssey.data.lesson
 import com.example.codyssey.domain.LessonRepository
 import com.example.codyssey.model.Lesson
 import com.example.codyssey.model.LessonState
+import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 
 
@@ -48,4 +49,7 @@ class RoomLessonRepository @Inject constructor(
         }
 
     }
+
+    override fun observeCompletedLessonCount(): Flow<Int> =
+        lessonDao.observeLessonCountByState(LessonState.Completed)
 }

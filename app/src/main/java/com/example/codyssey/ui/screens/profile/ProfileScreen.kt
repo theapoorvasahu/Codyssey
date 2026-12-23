@@ -1,6 +1,5 @@
 package com.example.codyssey.ui.screens.profile
 
-import android.R.attr.level
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -95,7 +94,7 @@ private fun ProfileContent(
                 StatCard(
                     modifier = Modifier.weight(1f),
                     title = "Lessons",
-                    value = "28"
+                    value = uiState.lessonsCompleted.toString()
                 )
 
                 StatCard(

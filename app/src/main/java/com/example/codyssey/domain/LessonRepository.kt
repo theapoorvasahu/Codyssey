@@ -1,6 +1,7 @@
 package com.example.codyssey.domain
 
 import com.example.codyssey.model.Lesson
+import kotlinx.coroutines.flow.Flow
 
 interface LessonRepository {
 
@@ -11,4 +12,6 @@ interface LessonRepository {
     suspend fun completeLesson(id: Int)
 
     suspend fun unlockLesson(id: Int)
+
+    fun observeCompletedLessonCount(): Flow<Int>
 }

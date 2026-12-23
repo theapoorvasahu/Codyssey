@@ -6,6 +6,8 @@ data class ProfileUiState(
 
     val isLoading: Boolean = true,
 
-    val profile: UserProfile? = null
+    val profile: UserProfile? = null,
+
+    val lessonsCompleted: Int = 0
 
 )

@@ -6,6 +6,8 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
 import androidx.room.Upsert
+import com.example.codyssey.model.LessonState
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface LessonDao {
@@ -35,5 +37,7 @@ interface LessonDao {
         roadmapNodeId: Int
     ): List<LessonEntity>
 
+    @Query("SELECT COUNT(*) FROM lessons WHERE state = :state")
+    fun observeLessonCountByState(state: LessonState): Flow<Int>
 
 }
