@@ -29,7 +29,7 @@ class CompleteLessonUseCase @Inject constructor(
         if (nextLesson != null) {
             lessonRepository.unlockLesson(nextLesson.id)
         } else {
-            val nextNodeId = lesson.roadmapNodeId + 1
+
 
             roadmapNodeRepository.completeRoadmapNode(lesson.roadmapNodeId)
             val node = roadmapNodeRepository.getRoadmapNode(lesson.roadmapNodeId) ?: return
@@ -39,13 +39,19 @@ class CompleteLessonUseCase @Inject constructor(
             if (questNodes.all { it.state == LessonState.Completed }) {
                 questRepository.completeQuest(node.questId)
             }
-            roadmapNodeRepository.unlockRoadmapNode(nextNodeId)
+            val nextNode = questNodes
+                .sortedBy { it.id }
+                .firstOrNull { it.id > node.id }
 
-            val firstLesson = lessonRepository.getLessons().firstOrNull {
-                it.roadmapNodeId == nextNodeId && it.state != LessonState.Completed
-            }
-            if (firstLesson != null) {
-                lessonRepository.unlockLesson(firstLesson.id)
+            if (nextNode != null) {
+                roadmapNodeRepository.unlockRoadmapNode(nextNode.id)
+
+                val firstLesson = lessonRepository.getLessons().firstOrNull {
+                    it.roadmapNodeId == nextNode.id && it.state != LessonState.Completed
+                }
+                if (firstLesson != null) {
+                    lessonRepository.unlockLesson(firstLesson.id)
+                }
             }
         }
 
