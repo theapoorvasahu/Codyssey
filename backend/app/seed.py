@@ -14,7 +14,7 @@ def seed_if_empty():
             RoadmapNode(id=2, quest_id=1, unit="Basics", title="Functions"),
             RoadmapNode(id=3, quest_id=1, unit="Control Flow", title="If & When"),
             RoadmapNode(id=4, quest_id=1, unit="Control Flow", title="Loops"),
-            RoadmapNode(id=5, quest_id=1, unit="OOP", title="OOP"),
+            RoadmapNode(id=5, quest_id=1, unit="OOP", title="Classes & Objects"),
 
             Lesson(id=1, roadmap_node_id=1, title="Introduction to Variables", content="Learn what variables are and how to declare them.", xp_reward=5),
             Lesson(id=2, roadmap_node_id=1, title="val vs var", content="Understand mutable and immutable variables.", xp_reward=5),

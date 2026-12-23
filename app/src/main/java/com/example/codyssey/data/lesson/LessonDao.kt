@@ -5,6 +5,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
+import androidx.room.Upsert
 
 @Dao
 interface LessonDao {
@@ -26,8 +27,13 @@ interface LessonDao {
         lessons: List<LessonEntity>
     )
 
+    @Upsert
+    suspend fun upsertLessons(lessons: List<LessonEntity>)
+
     @Query("SELECT * FROM lessons WHERE roadmapNodeId = :roadmapNodeId")
     suspend fun getLessonsForRoadmapNode(
         roadmapNodeId: Int
     ): List<LessonEntity>
+
+
 }
