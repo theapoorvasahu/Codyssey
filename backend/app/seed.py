@@ -28,6 +28,18 @@ def seed_if_empty():
             Lesson(id=10, roadmap_node_id=3, title="when", content="Use when to choose between many cases, like a cleaner switch statement.", xp_reward=10),
             Lesson(id=11, roadmap_node_id=4, title="for loops", content="Repeat code for each item in a range or collection, like for (i in 1..5).", xp_reward=15),
             Lesson(id=12, roadmap_node_id=4, title="while loops", content="Repeat code as long as a condition stays true.", xp_reward=15),
+
+                        # ---------- Java ----------
+                        RoadmapNode(id=6, quest_id=2, unit="Basics", title="Variables & Types"),
+                        RoadmapNode(id=7, quest_id=2, unit="Basics", title="Methods"),
+                        RoadmapNode(id=8, quest_id=2, unit="Control Flow", title="If & Switch"),
+
+                        Lesson(id=13, roadmap_node_id=6, title="Primitive types", content="Java has fixed types like int, double and boolean, and every variable must declare its type.", xp_reward=5),
+                        Lesson(id=14, roadmap_node_id=6, title="Strings", content="A String holds text. Use + to join strings and .length() to count characters.", xp_reward=5),
+                        Lesson(id=15, roadmap_node_id=7, title="Writing a method", content="A method has a return type, a name and parameters, like int add(int a, int b).", xp_reward=10),
+                        Lesson(id=16, roadmap_node_id=7, title="static and main", content="Every Java program starts at public static void main(String[] args).", xp_reward=10),
+                        Lesson(id=17, roadmap_node_id=8, title="if / else", content="Run code only when a condition is true, with else for the other case.", xp_reward=10),
+                        Lesson(id=18, roadmap_node_id=8, title="switch", content="Choose between many fixed values in one statement, like a menu.", xp_reward=10),
         ])
         db.commit()
     finally:
