@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from app.api.v1.languages import router as language_router
+from app.api.v1.content import router as content_router
 from app.database import Base, engine
 import app.models
 
@@ -10,6 +11,9 @@ app = FastAPI(
 )
 
 Base.metadata.create_all(bind=engine)
+
+from app.seed import seed_if_empty
+seed_if_empty()
 
 @app.get("/")
 def root():
@@ -29,4 +33,10 @@ app.include_router(
     language_router,
     prefix="/api/v1",
     tags=["Languages"]
+)
+
+app.include_router(
+    content_router,
+    prefix="/api/v1",
+    tags=["Content"]
 )

@@ -19,12 +19,16 @@ fun MainScreen() {
                 BottomBar(
                     currentRoute = currentRoute,
                     onItemClick = { item ->
-                        navController.navigate(item.route.substringBefore("?")) {
-                            popUpTo(Screen.Home.route) {
-                                saveState = true
+                        if (item.route == Screen.Home.route) {
+                            navController.popBackStack(Screen.Home.route, inclusive = false)
+                        } else {
+                            navController.navigate(item.route.substringBefore("?")) {
+                                popUpTo(Screen.Home.route) {
+                                    saveState = true
+                                }
+                                launchSingleTop = true
+                                restoreState = true
                             }
-                            launchSingleTop = true
-                            restoreState = true
                         }
                     }
                 )
