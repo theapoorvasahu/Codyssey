@@ -26,6 +26,20 @@ object RoadmapNodeSeedData {
             questId = 1,
             title = "OOP",
             state = LessonState.Locked
+        ),
+
+        RoadmapNode(
+            id = 4,
+            questId = 2,
+            title = "If & When",
+            state = LessonState.Locked
+        ),
+
+        RoadmapNode(
+            id = 5,
+            questId = 2,
+            title = "Loops",
+            state = LessonState.Locked
         )
     )
 }

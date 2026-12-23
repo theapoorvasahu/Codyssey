@@ -79,6 +79,44 @@ object LessonSeedData {
             content = "Primary and secondary constructors.",
             xpReward = 20,
             state = LessonState.Locked
+        ),
+
+        // ---------- If & When ----------
+        Lesson(
+            id = 9,
+            roadmapNodeId = 4,
+            title = "if / else",
+            content = "Run different code depending on a condition. In Kotlin, if is an expression, so it can return a value.",
+            xpReward = 10,
+            state = LessonState.Locked
+        ),
+
+        Lesson(
+            id = 10,
+            roadmapNodeId = 4,
+            title = "when",
+            content = "Use when to choose between many cases, like a cleaner switch statement.",
+            xpReward = 10,
+            state = LessonState.Locked
+        ),
+
+        // ---------- Loops ----------
+        Lesson(
+            id = 11,
+            roadmapNodeId = 5,
+            title = "for loops",
+            content = "Repeat code for each item in a range or collection, like for (i in 1..5).",
+            xpReward = 15,
+            state = LessonState.Locked
+        ),
+
+        Lesson(
+            id = 12,
+            roadmapNodeId = 5,
+            title = "while loops",
+            content = "Repeat code as long as a condition stays true.",
+            xpReward = 15,
+            state = LessonState.Locked
         )
     )
 }
