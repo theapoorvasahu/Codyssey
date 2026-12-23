@@ -106,7 +106,7 @@ private fun ProfileContent(
             StatCard(
                 modifier = Modifier.fillMaxWidth(),
                 title = "Achievements",
-                value = "14"
+                value = "${uiState.achievements.count { it.unlocked }}/${uiState.achievements.size}"
             )
         }
 
@@ -121,21 +121,13 @@ private fun ProfileContent(
             Column(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                AchievementCard(
-                    title = "First Steps",
-                    description = "Complete your first lesson",
-                    unlocked = true
-                )
-                AchievementCard(
-                    title = "First Steps",
-                    description = "Complete your first lesson",
-                    unlocked = true
-                )
-                AchievementCard(
-                    title = "First Steps",
-                    description = "Complete your first lesson",
-                    unlocked = true
-                )
+                uiState.achievements.forEach { achievement ->
+                    AchievementCard(
+                        title = achievement.title,
+                        description = achievement.description,
+                        unlocked = achievement.unlocked
+                    )
+                }
             }
         }
 

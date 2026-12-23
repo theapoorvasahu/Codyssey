@@ -1,5 +1,6 @@
 package com.example.codyssey.ui.screens.profile
 
+import com.example.codyssey.model.Achievement
 import com.example.codyssey.model.UserProfile
 
 data class ProfileUiState(
@@ -12,6 +13,8 @@ data class ProfileUiState(
 
     val level: Int = 1,
 
-    val nextLevelXp: Int = 100
+    val nextLevelXp: Int = 100,
+
+    val achievements: List<Achievement> = emptyList()
 
 )
