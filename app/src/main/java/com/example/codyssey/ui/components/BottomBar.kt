@@ -1,7 +1,6 @@
 package com.example.codyssey.ui.components
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Person
@@ -16,24 +15,22 @@ import com.example.codyssey.ui.navigation.Screen
 private val items = listOf(
     BottomNavItem(
         title = "Home",
-        icon = Icons.Default.Home,
-        route = Screen.Home.route
+        route = Screen.Home.route,
+        icon = Icons.Default.Home
     ),
+
     BottomNavItem(
         title = "Journey",
         icon = Icons.Default.Map,
         route = Screen.Journey.route
     ),
-    BottomNavItem(
-        title = "Projects",
-        icon = Icons.Default.Code,
-        route = Screen.Projects.route
-    ),
+
     BottomNavItem(
         title = "Profile",
         icon = Icons.Default.Person,
         route = Screen.Profile.route
     )
+
 )
 
 @Composable
