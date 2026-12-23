@@ -56,7 +56,7 @@ object LessonSeedData {
         // ---------- OOP ----------
         Lesson(
             id = 6,
-            roadmapNodeId = 3,
+            roadmapNodeId = 5,
             title = "Classes",
             content = "Learn Kotlin classes.",
             xpReward = 15,
@@ -65,7 +65,7 @@ object LessonSeedData {
 
         Lesson(
             id = 7,
-            roadmapNodeId = 3,
+            roadmapNodeId = 5,
             title = "Objects",
             content = "Understand object creation.",
             xpReward = 15,
@@ -74,7 +74,7 @@ object LessonSeedData {
 
         Lesson(
             id = 8,
-            roadmapNodeId = 3,
+            roadmapNodeId = 5,
             title = "Constructors",
             content = "Primary and secondary constructors.",
             xpReward = 20,
@@ -84,7 +84,7 @@ object LessonSeedData {
         // ---------- If & When ----------
         Lesson(
             id = 9,
-            roadmapNodeId = 4,
+            roadmapNodeId = 3,
             title = "if / else",
             content = "Run different code depending on a condition. In Kotlin, if is an expression, so it can return a value.",
             xpReward = 10,
@@ -93,7 +93,7 @@ object LessonSeedData {
 
         Lesson(
             id = 10,
-            roadmapNodeId = 4,
+            roadmapNodeId = 3,
             title = "when",
             content = "Use when to choose between many cases, like a cleaner switch statement.",
             xpReward = 10,
@@ -103,7 +103,7 @@ object LessonSeedData {
         // ---------- Loops ----------
         Lesson(
             id = 11,
-            roadmapNodeId = 5,
+            roadmapNodeId = 4,
             title = "for loops",
             content = "Repeat code for each item in a range or collection, like for (i in 1..5).",
             xpReward = 15,
@@ -112,7 +112,7 @@ object LessonSeedData {
 
         Lesson(
             id = 12,
-            roadmapNodeId = 5,
+            roadmapNodeId = 4,
             title = "while loops",
             content = "Repeat code as long as a condition stays true.",
             xpReward = 15,

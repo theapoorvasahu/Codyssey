@@ -12,6 +12,8 @@ data class RoadmapNodeEntity(
 
     val questId: Int,
 
+    val unit: String,
+
     val title: String,
 
     val state: LessonState

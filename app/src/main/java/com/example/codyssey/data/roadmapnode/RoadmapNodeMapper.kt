@@ -7,7 +7,8 @@ fun RoadmapNodeEntity.toRoadmapNode() =
         id = id,
         questId = questId,
         title = title,
-        state = state
+        state = state,
+        unit = unit
     )
 
 fun RoadmapNode.toEntity() =
@@ -15,5 +16,6 @@ fun RoadmapNode.toEntity() =
         id = id,
         questId = questId,
         title = title,
-        state = state
+        state = state,
+        unit = unit,
     )

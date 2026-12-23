@@ -20,7 +20,7 @@ import com.example.codyssey.data.roadmapnode.RoadmapNodeEntity
         UserProfileEntity::class,
         RoadmapNodeEntity::class
     ],
-    version = 3
+    version = 4
 )
 @TypeConverters(LessonStateConverter::class)
 abstract class CodysseyDatabase : RoomDatabase() {

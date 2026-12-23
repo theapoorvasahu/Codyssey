@@ -2,6 +2,7 @@ package com.example.codyssey.ui.screens.journey
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -79,50 +80,68 @@ fun JourneyScreen(
                 )
             }
 
+            if (uiState.roadmapNodes.isEmpty()) {
+                item { Text("Content coming soon") }
+            }
+
             itemsIndexed(uiState.roadmapNodes) { index, roadmapNode ->
 
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(innerPadding),
-                    contentAlignment =
-                        if (index % 2 == 0)
-                            Alignment.CenterStart
-                        else
-                            Alignment.CenterEnd
-                ) {
+                val showBanner = index == 0 || uiState.roadmapNodes[index - 1].unit != roadmapNode.unit
 
-                    RoadmapNode(
-                        modifier = Modifier.onGloballyPositioned { coordinates ->
-                            val position = coordinates.positionInRoot()
-                            val size = coordinates.size
+                Column {
+                    if (showBanner) {
+                        Text(
+                            text = roadmapNode.unit,
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(bottom = 16.dp)
+                        )
+                    }
 
-                            val center = Offset(
-                                x = position.x + size.width / 2f,
-                                y = position.y + size.height / 2f
-                            )
-                            if(index < nodeCenters.size){
-                                nodeCenters[index] = center
-                            }
-                            else{
-                                nodeCenters.add(center)
-                            }
-                        },
-                        title = roadmapNode.title,
-                        state = roadmapNode.state,
-                        onClick = {
-                            if (roadmapNode.state == LessonState.Current) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(innerPadding),
+                        contentAlignment =
+                            if (index % 2 == 0)
+                                Alignment.CenterStart
+                            else
+                                Alignment.CenterEnd
+                    ) {
 
-                                scope.launch {
-                                    val lessonId = journeyViewModel.getNextLessonId(roadmapNode.id)
-                                    if (lessonId != null) {
-                                        onLessonClick(lessonId)
+                        RoadmapNode(
+                            modifier = Modifier.onGloballyPositioned { coordinates ->
+                                val position = coordinates.positionInRoot()
+                                val size = coordinates.size
+
+                                val center = Offset(
+                                    x = position.x + size.width / 2f,
+                                    y = position.y + size.height / 2f
+                                )
+                                if(index < nodeCenters.size){
+                                    nodeCenters[index] = center
+                                }
+                                else{
+                                    nodeCenters.add(center)
+                                }
+                            },
+                            title = roadmapNode.title,
+                            state = roadmapNode.state,
+                            onClick = {
+                                if (roadmapNode.state == LessonState.Current) {
+
+                                    scope.launch {
+                                        val lessonId = journeyViewModel.getNextLessonId(roadmapNode.id)
+                                        if (lessonId != null) {
+                                            onLessonClick(lessonId)
+                                        }
                                     }
                                 }
                             }
-                        }
-                    )
+                        )
+                    }
                 }
+
             }
         }
     }

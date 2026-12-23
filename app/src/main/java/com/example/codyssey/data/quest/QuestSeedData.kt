@@ -6,31 +6,8 @@ object QuestSeedData {
 
     val defaultQuests = listOf(
 
-        Quest(
-            id = 1,
-            title = "Kotlin Basics",
-            description = "Learn Kotlin fundamentals",
-            xpReward = 100,
-            unlocked = true,
-            completed = false
-        ),
-
-        Quest(
-            id = 2,
-            title = "Control Flow",
-            description = "Master conditions and loops",
-            xpReward = 150,
-            unlocked = false,
-            completed = false
-        ),
-
-        Quest(
-            id = 3,
-            title = "Functions",
-            description = "Build reusable code",
-            xpReward = 200,
-            unlocked = false,
-            completed = false
-        )
+        Quest(id = 1, title = "Kotlin", description = "Modern language for Android apps", xpReward = 100, unlocked = true, completed = false),
+        Quest(id = 2, title = "Java", description = "Classic language behind Android and backends", xpReward = 100, unlocked = true, completed = false),
+        Quest(id = 3, title = "Python", description = "Simple language for scripts, data and AI", xpReward = 100, unlocked = true, completed = false)
     )
 }
