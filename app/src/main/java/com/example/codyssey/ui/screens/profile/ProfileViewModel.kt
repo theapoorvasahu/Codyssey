@@ -20,6 +20,16 @@ class ProfileViewModel @Inject constructor(
         repository.observeProfile(),
         lessonRepository.observeCompletedLessonCount()
     ) { profile, count ->
-        ProfileUiState(isLoading = false, profile = profile, lessonsCompleted = count)
+        val xp = profile?.xp ?: 0
+        val level = (xp / 100) + 1
+        val nextLevelXp = (level * 100)
+
+        ProfileUiState(
+            isLoading = false,
+            profile = profile,
+            lessonsCompleted = count,
+            level = level,
+            nextLevelXp = nextLevelXp
+        )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ProfileUiState())
 }

@@ -79,9 +79,9 @@ private fun ProfileContent(
         item {
             ProfileHeader(
                 name = profile?.name ?: "",
-                level = 3,
+                level = uiState.level,
                 xp = profile?.xp ?: 0,
-                nextLevelXp = 1000,
+                nextLevelXp = uiState.nextLevelXp,
                 streak = profile?.streak ?: 0
             )
         }

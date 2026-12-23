@@ -8,6 +8,10 @@ data class ProfileUiState(
 
     val profile: UserProfile? = null,
 
-    val lessonsCompleted: Int = 0
+    val lessonsCompleted: Int = 0,
+
+    val level: Int = 1,
+
+    val nextLevelXp: Int = 100
 
 )
