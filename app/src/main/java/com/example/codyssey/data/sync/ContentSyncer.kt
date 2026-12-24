@@ -1,5 +1,6 @@
 package com.example.codyssey.data.sync
 
+import android.util.Log
 import com.example.codyssey.data.lesson.LessonDao
 import com.example.codyssey.data.lesson.LessonEntity
 import com.example.codyssey.data.network.api.ContentApiService
@@ -17,6 +18,7 @@ class ContentSyncer @Inject constructor(
         val content = try {
             api.getQuestContent(questId)
         } catch (e: Exception) {
+            Log.w("ContentSyncer", "Sync failed for quest $questId, using local content", e)
             return
         }
 
