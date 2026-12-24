@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
+import java.time.LocalDate
 import javax.inject.Inject
 
 class RoomUserProfileRepository @Inject constructor(
@@ -35,15 +36,19 @@ class RoomUserProfileRepository @Inject constructor(
     override suspend fun recordLessonCompleted() {
 
         val profile = userProfileDao.getProfile() ?: return
+        val today = LocalDate.now().toEpochDay()
+
+        val newStreak = when (profile.lastActiveDay) {
+            today -> profile.streak
+            today - 1 -> profile.streak + 1
+            else -> 1
+        }
 
         val updatedProfile = profile.copy(
-            streak = profile.streak + 1,
-            longestStreak = maxOf(
-                profile.longestStreak,
-                profile.streak + 1
-            )
+            streak = newStreak,
+            longestStreak = maxOf(profile.longestStreak, newStreak),
+            lastActiveDay = today
         )
-
         userProfileDao.updateProfile(updatedProfile)
     }
 

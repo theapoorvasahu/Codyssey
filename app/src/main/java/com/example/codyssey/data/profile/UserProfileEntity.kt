@@ -17,5 +17,7 @@ data class UserProfileEntity(
 
     val longestStreak: Int,
 
-    val achievementsUnlocked: Int
+    val achievementsUnlocked: Int,
+
+    val lastActiveDay: Long? = null
 )
