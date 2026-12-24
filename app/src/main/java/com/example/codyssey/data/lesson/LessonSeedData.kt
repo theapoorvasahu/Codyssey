@@ -117,6 +117,62 @@ object LessonSeedData {
             content = "Repeat code as long as a condition stays true.",
             xpReward = 15,
             state = LessonState.Locked
+        ),
+
+        Lesson(
+            id = 13,
+            roadmapNodeId = 6,
+            title = "Primitive types",
+            content = "Java has fixed types like int, double and boolean, and every variable must declare its type.",
+            xpReward = 5,
+            state = LessonState.Current
+        ),
+
+        Lesson(
+            id = 14,
+            roadmapNodeId = 6,
+            title = "Strings",
+            content = "A String holds text. Use + to join strings and .length() to count characters.",
+            xpReward = 5,
+            state = LessonState.Locked
+        ),
+
+        Lesson(
+            id = 15,
+            roadmapNodeId = 7,
+            title = "Writing a method",
+            content = "A method has a return type, a name and parameters, like int add(int a, int b).",
+            xpReward = 10,
+            state = LessonState.Locked
+        ),
+
+
+        Lesson(
+            id = 16,
+            roadmapNodeId = 7,
+            title = "static and main",
+            content = "Every Java program starts at public static void main(String[] args).",
+            xpReward = 10,
+            state = LessonState.Locked
+        ),
+
+        Lesson(
+            id = 17,
+            roadmapNodeId = 8,
+            title = "if / else",
+            content = "Run code only when a condition is true, with else for the other case.",
+            xpReward = 10,
+            state = LessonState.Locked
+        ),
+
+        Lesson(
+            id = 18,
+            roadmapNodeId = 8,
+            title = "switch",
+            content = "Choose between many fixed values in one statement, like a menu.",
+            xpReward = 10,
+            state = LessonState.Locked
         )
+
     )
 }

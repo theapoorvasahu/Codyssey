@@ -11,6 +11,9 @@ object RoadmapNodeSeedData {
         RoadmapNode(id = 2, questId = 1, unit = "Basics", title = "Functions", state = LessonState.Locked),
         RoadmapNode(id = 3, questId = 1, unit = "Control Flow", title = "If & When", state = LessonState.Locked),
         RoadmapNode(id = 4, questId = 1, unit = "Control Flow", title = "Loops", state = LessonState.Locked),
-        RoadmapNode(id = 5, questId = 1, unit = "OOP", title = "OOP", state = LessonState.Locked)
+        RoadmapNode(id = 5, questId = 1, unit = "OOP", title = "OOP", state = LessonState.Locked),
+        RoadmapNode(id = 6, questId = 2, unit = "Basics", title = "Variables & Types", state = LessonState.Current),
+        RoadmapNode(id = 7, questId = 2, unit = "Basics", title = "Methods", state = LessonState.Locked),
+        RoadmapNode(id = 8, questId = 2, unit = "Control Flow", title = "If & Switch", state = LessonState.Locked),
     )
 }
