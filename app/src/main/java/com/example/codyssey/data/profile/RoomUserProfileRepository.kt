@@ -2,6 +2,7 @@ package com.example.codyssey.data.profile
 
 
 import com.example.codyssey.domain.UserProfileRepository
+import com.example.codyssey.domain.nextStreak
 import com.example.codyssey.model.UserProfile
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.filterNotNull
@@ -38,11 +39,7 @@ class RoomUserProfileRepository @Inject constructor(
         val profile = userProfileDao.getProfile() ?: return
         val today = LocalDate.now().toEpochDay()
 
-        val newStreak = when (profile.lastActiveDay) {
-            today -> profile.streak
-            today - 1 -> profile.streak + 1
-            else -> 1
-        }
+        val newStreak = nextStreak(profile.lastActiveDay, today, profile.streak)
 
         val updatedProfile = profile.copy(
             streak = newStreak,
