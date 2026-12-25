@@ -1,10 +1,13 @@
 package com.example.codyssey.ui.components
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Code
@@ -17,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.codyssey.model.LessonState
@@ -30,73 +34,69 @@ fun RoadmapNode(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-
-    val icon = when(state) {
-
-        LessonState.Completed ->  Icons.Filled.Check
-
-        LessonState.Current ->  Icons.Filled.Code
-
-        LessonState.Locked ->  Icons.Filled.Lock
-
+    val icon = when (state) {
+        LessonState.Completed -> Icons.Filled.Check
+        LessonState.Current -> Icons.Filled.Code
+        LessonState.Locked -> Icons.Filled.Lock
     }
 
-    val containerColor  = when(state) {
-
-        LessonState.Completed -> MaterialTheme.colorScheme.primary
-
+    // 3. Completed is calmer, current is the bright one
+    val containerColor = when (state) {
+        LessonState.Completed -> MaterialTheme.colorScheme.secondaryContainer
         LessonState.Current -> MaterialTheme.colorScheme.primary
-
-        LessonState.Locked -> MaterialTheme.colorScheme.outline
-
+        LessonState.Locked -> MaterialTheme.colorScheme.surfaceVariant
     }
 
-    val tonalElevation   = when(state) {
-
-        LessonState.Completed -> 4.dp
-
-        LessonState.Current -> 8.dp
-
-        LessonState.Locked -> 0.dp
-
-    }
-
-    val contentColor = when(state) {
-        LessonState.Completed -> MaterialTheme.colorScheme.onPrimary
-
+    val contentColor = when (state) {
+        LessonState.Completed -> MaterialTheme.colorScheme.onSecondaryContainer
         LessonState.Current -> MaterialTheme.colorScheme.onPrimary
-
         LessonState.Locked -> MaterialTheme.colorScheme.onSurfaceVariant
-
     }
 
-    Surface(
-        tonalElevation = tonalElevation,
-        contentColor = contentColor,
-        color = containerColor,
-        shape = HexagonShape(),
-        onClick = onClick,
-        modifier = modifier
-            .shadow(
-                elevation = if (state == LessonState.Current) 12.dp else 0.dp,
-                shape = HexagonShape(),
-                clip = false
-            )
-            .size(104.dp),
-    ) {
-        Column(
-            modifier = Modifier
-                .padding(24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+    // 2. Locked nodes get an outline instead of a grey fill
+    val border = if (state == LessonState.Locked) {
+        BorderStroke(2.dp, MaterialTheme.colorScheme.outline)
+    } else null
+
+    // 1. Outer Column: hexagon on top, name underneath
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Surface(
+            onClick = onClick,
+            shape = HexagonShape(),
+            color = containerColor,
+            contentColor = contentColor,
+            border = border,
+            // the caller's modifier goes on the hexagon, so path lines aim at its center
+            modifier = modifier
+                .shadow(
+                    elevation = if (state == LessonState.Current) 12.dp else 0.dp,
+                    shape = HexagonShape(),
+                    clip = false
+                )
+                .size(88.dp)
         ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(text = title,
-                style = MaterialTheme.typography.labelLarge)
+            Box(contentAlignment = Alignment.Center) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    modifier = Modifier.size(32.dp)
+                )
+            }
         }
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        Text(
+            text = title,
+            style = MaterialTheme.typography.labelLarge,
+            color = if (state == LessonState.Locked)
+                MaterialTheme.colorScheme.onSurfaceVariant
+            else
+                MaterialTheme.colorScheme.onBackground,
+            textAlign = TextAlign.Center,
+            maxLines = 2,
+            modifier = Modifier.width(120.dp)
+        )
     }
 }
 
