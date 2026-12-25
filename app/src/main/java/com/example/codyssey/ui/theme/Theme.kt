@@ -21,7 +21,13 @@ private val DarkColorScheme = darkColorScheme(
     outline = Outline,
     outlineVariant = OutlineVariant,
     secondaryContainer = PurpleContainer,
-    onSecondaryContainer = OnPurpleContainer
+    onSecondaryContainer = OnPurpleContainer,
+    surfaceContainer = Surface,
+
+    surfaceContainerLowest = Background,
+    surfaceContainerLow = SurfaceVariant,
+    surfaceContainerHigh = SurfaceVariant,
+    surfaceContainerHighest = SurfaceVariant,
 )
 
 
