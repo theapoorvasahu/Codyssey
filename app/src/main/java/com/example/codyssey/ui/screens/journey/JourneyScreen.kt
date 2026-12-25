@@ -9,7 +9,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -23,6 +25,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.codyssey.model.LessonState
 import com.example.codyssey.ui.components.JourneyPath
@@ -66,8 +69,8 @@ fun JourneyScreen(
                 .fillMaxSize()
                 .padding(16.dp),
             contentPadding = PaddingValues(
-                top = 20.dp,
-                bottom = 20.dp
+                top = innerPadding.calculateTopPadding() + 20.dp,
+                bottom = innerPadding.calculateBottomPadding() + 20.dp
             ),
             verticalArrangement = Arrangement.spacedBy(32.dp)
         ) {
@@ -90,18 +93,24 @@ fun JourneyScreen(
 
                 Column {
                     if (showBanner) {
-                        Text(
-                            text = roadmapNode.unit,
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
+                        Surface(
+                            shape = RoundedCornerShape(50),
+                            color = MaterialTheme.colorScheme.secondaryContainer,
+                            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
                             modifier = Modifier.padding(bottom = 16.dp)
-                        )
+                        ) {
+                            Text(
+                                text = roadmapNode.unit.uppercase(),
+                                style = MaterialTheme.typography.labelLarge,
+                                letterSpacing = 1.5.sp,
+                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)
+                            )
+                        }
                     }
 
                     Box(
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(innerPadding),
+                            .fillMaxWidth(),
                         contentAlignment =
                             if (index % 2 == 0)
                                 Alignment.CenterStart
