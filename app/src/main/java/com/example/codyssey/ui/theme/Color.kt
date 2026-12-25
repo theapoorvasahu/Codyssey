@@ -21,3 +21,9 @@ val Gold = Color(0xFFFACC15)     // Achievements
 
 val TextPrimary = Color(0xFFF8FAFC)
 val TextSecondary = Color(0xFF94A3B8)
+
+val SurfaceVariant = Color(0xFF1F2630)   // cards, one step above Surface
+val Outline = Color(0xFF30363D)          // borders, locked nodes
+val OutlineVariant = Color(0xFF21262D)   // dividers
+val PurpleContainer = Color(0xFF2E1F5E)  // selected nav pill, chips
+val OnPurpleContainer = Color(0xFFDDD6FE)
