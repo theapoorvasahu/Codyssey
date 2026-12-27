@@ -3,9 +3,11 @@ package com.example.codyssey.ui.screens.lesson
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
@@ -38,71 +40,78 @@ fun LessonScreen(
 
     val blocks = remember(lesson.content) { parseLessonContent(lesson.content) }
 
-    LazyColumn(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(innerPadding)
-            .padding(horizontal = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-        contentPadding = PaddingValues(vertical = 20.dp)
-    ) {
-        item {
-            Text(
-                text = lesson.title,
-                style = MaterialTheme.typography.headlineMedium
-            )
-        }
 
-        item {
-            Surface(
-                shape = RoundedCornerShape(50),
-                color = MaterialTheme.colorScheme.tertiary
-            ) {
+    Column(modifier = modifier.fillMaxSize().padding(innerPadding)){
+        LazyColumn(
+            modifier = Modifier
+                .weight(1f)
+                .padding(horizontal = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+            contentPadding = PaddingValues(vertical = 20.dp)
+        ) {
+            item {
                 Text(
-                    text = "+${lesson.xpReward} XP",
-                    style = MaterialTheme.typography.labelLarge,
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
+                    text = lesson.title,
+                    style = MaterialTheme.typography.headlineMedium
                 )
             }
-        }
 
-        items(blocks) { block ->
-            when (block) {
-                is ContentBlock.Paragraph -> {
+            item {
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = MaterialTheme.colorScheme.tertiary
+                ) {
                     Text(
-                        text = block.text,
-                        style = MaterialTheme.typography.bodyLarge
+                        text = "+${lesson.xpReward} XP",
+                        style = MaterialTheme.typography.labelLarge,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
                     )
                 }
-                is ContentBlock.Code -> {
-                    Surface(
-                        shape = RoundedCornerShape(12.dp),
-                        color = MaterialTheme.colorScheme.surfaceVariant,
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                        modifier = Modifier.    fillMaxWidth()
-                    ) {
+            }
+
+            items(blocks) { block ->
+                when (block) {
+                    is ContentBlock.Paragraph -> {
                         Text(
-                            text = block.code,
-                            fontFamily = FontFamily.Monospace,
-                            style = MaterialTheme.typography.bodyMedium,
-                            modifier = Modifier
-                                .horizontalScroll(rememberScrollState())
-                                .padding(16.dp)
+                            text = block.text,
+                            style = MaterialTheme.typography.bodyLarge
                         )
+                    }
+                    is ContentBlock.Code -> {
+                        Surface(
+                            shape = RoundedCornerShape(12.dp),
+                            color = MaterialTheme.colorScheme.surfaceVariant,
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                            modifier = Modifier.    fillMaxWidth()
+                        ) {
+                            Text(
+                                text = block.code,
+                                fontFamily = FontFamily.Monospace,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                style = MaterialTheme.typography.bodyMedium,
+                                modifier = Modifier
+                                    .horizontalScroll(rememberScrollState())
+                                    .padding(16.dp)
+                            )
+                        }
                     }
                 }
             }
+
+
         }
 
-        item {
-            Button(
-                onClick = {
-                    lessonViewModel.completeLesson(lesson.id)
-                    onLessonCompleted()
-                }
-            ) {
-                Text("Complete Lesson")
+        Button(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp).height(56.dp),
+            onClick = {
+                lessonViewModel.completeLesson(lesson.id)
+                onLessonCompleted()
             }
+        ) {
+            Text("Complete Lesson")
         }
     }
+
 }
