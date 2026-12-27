@@ -5,17 +5,15 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.foundation.layout.Column
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 
 @Composable
 fun LessonScreen(
@@ -29,6 +27,8 @@ fun LessonScreen(
     val uiState = lessonViewModel.uiState.collectAsState().value
     val lesson = lessonViewModel.getLesson(lessonId)
 
+    if (lesson == null) return
+
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
@@ -37,50 +37,41 @@ fun LessonScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp),
         contentPadding = PaddingValues(vertical = 20.dp)
     ) {
-
         item {
             Text(
-                text = "Lessons",
-                style = MaterialTheme.typography.headlineLarge,
-                fontWeight = FontWeight.Bold
+                text = lesson.title,
+                style = MaterialTheme.typography.headlineMedium
             )
         }
 
         item {
+            Surface(
+                shape = RoundedCornerShape(50),
+                color = MaterialTheme.colorScheme.tertiary
+            ) {
+                Text(
+                    text = "+${lesson.xpReward} XP",
+                    style = MaterialTheme.typography.labelLarge,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
+                )
+            }
+        }
 
-            lesson?.let {
+        item {
+            Text(
+                text = lesson.content,
+                style = MaterialTheme.typography.bodyLarge
+            )
+        }
 
-                Card {
-
-                    Column(
-                        modifier = Modifier.padding(16.dp)
-                    ) {
-
-                        Text(
-                            text = it.title,
-                            style = MaterialTheme.typography.titleLarge
-                        )
-
-                        Text(
-                            text = it.content,
-                            modifier = Modifier.padding(top = 8.dp)
-                        )
-
-                        Text(
-                            text = "XP Reward: ${it.xpReward}",
-                            modifier = Modifier.padding(top = 8.dp)
-                        )
-
-                        Button(
-                            onClick = {
-                                lessonViewModel.completeLesson(it.id)
-                                onLessonCompleted()
-                            }
-                        ) {
-                            Text("Complete Lesson")
-                        }
-                    }
+        item {
+            Button(
+                onClick = {
+                    lessonViewModel.completeLesson(lesson.id)
+                    onLessonCompleted()
                 }
+            ) {
+                Text("Complete Lesson")
             }
         }
     }
