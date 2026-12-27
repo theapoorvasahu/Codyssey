@@ -19,3 +19,4 @@ __pycache__/
 backend/.venv/
 backend/codyssey.db
 backend/venv/
+app/release/
