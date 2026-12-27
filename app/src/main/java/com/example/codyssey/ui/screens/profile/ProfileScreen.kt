@@ -21,10 +21,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.codyssey.data.settings.ThemeMode
 import com.example.codyssey.ui.components.AchievementCard
 import com.example.codyssey.ui.components.ProfileHeader
 import com.example.codyssey.ui.components.SettingsSection
 import com.example.codyssey.ui.components.StatCard
+import com.example.codyssey.ui.settings.ThemeViewModel
 import com.example.codyssey.ui.theme.CodysseyTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -33,13 +35,17 @@ import com.example.codyssey.ui.theme.CodysseyTheme
 fun ProfileScreen(
     innerPadding: PaddingValues,
     modifier: Modifier = Modifier,
-    viewModel: ProfileViewModel = hiltViewModel()
+    viewModel: ProfileViewModel = hiltViewModel(),
+    themeViewModel: ThemeViewModel = hiltViewModel()
 ) {
 
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val themeMode by themeViewModel.themeMode.collectAsStateWithLifecycle()
 
     ProfileContent(
         uiState = uiState,
+        themeMode = themeMode,
+        onThemeModeChange = themeViewModel::setThemeMode,
         innerPadding = innerPadding,
         modifier = modifier
     )
@@ -47,6 +53,8 @@ fun ProfileScreen(
 @Composable
 private fun ProfileContent(
     uiState: ProfileUiState,
+    themeMode: ThemeMode,
+    onThemeModeChange: (ThemeMode) -> Unit,
     innerPadding: PaddingValues,
     modifier: Modifier = Modifier
 ) {
@@ -62,8 +70,9 @@ private fun ProfileContent(
             top = 20.dp,
             bottom = 20.dp
         ),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ){
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+
+        ){
 
         item {
             Text(
@@ -133,7 +142,10 @@ private fun ProfileContent(
 
         item {
             Spacer(Modifier.height(8.dp))
-            SettingsSection()
+            SettingsSection(
+                themeMode = themeMode,
+                onThemeModeChange = onThemeModeChange
+            )
         }
 
     }
@@ -141,12 +153,3 @@ private fun ProfileContent(
 
 
 
-@Preview(showBackground = true)
-@Composable
-fun ProfileScreenPreview() {
-    CodysseyTheme {
-        ProfileScreen(
-            innerPadding = PaddingValues()
-        )
-    }
-}
