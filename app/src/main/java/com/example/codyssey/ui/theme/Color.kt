@@ -27,3 +27,14 @@ val Outline = Color(0xFF30363D)          // borders, locked nodes
 val OutlineVariant = Color(0xFF21262D)   // dividers
 val PurpleContainer = Color(0xFF2E1F5E)  // selected nav pill, chips
 val OnPurpleContainer = Color(0xFFDDD6FE)
+
+// Light theme
+val LightBackground = Color(0xFFF8FAFC)
+val LightSurface = Color(0xFFFFFFFF)
+val LightSurfaceVariant = Color(0xFFEEF1F6)
+val LightTextPrimary = Color(0xFF0F172A)
+val LightTextSecondary = Color(0xFF475569)
+val LightOutline = Color(0xFFCBD5E1)
+val LightOutlineVariant = Color(0xFFE2E8F0)
+val LightPurpleContainer = Color(0xFFEDE9FE)
+val LightOnPurpleContainer = Color(0xFF3B1F7A)
