@@ -14,4 +14,6 @@ interface LessonRepository {
     suspend fun unlockLesson(id: Int)
 
     fun observeCompletedLessonCount(): Flow<Int>
+
+    fun observeTotalLessonCount(): Flow<Int>
 }

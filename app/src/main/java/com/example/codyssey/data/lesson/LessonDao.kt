@@ -40,4 +40,7 @@ interface LessonDao {
     @Query("SELECT COUNT(*) FROM lessons WHERE state = :state")
     fun observeLessonCountByState(state: LessonState): Flow<Int>
 
+    @Query("SELECT COUNT(*) FROM lessons")
+    fun observeLessonCount(): Flow<Int>
+
 }

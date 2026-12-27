@@ -52,4 +52,7 @@ class RoomLessonRepository @Inject constructor(
 
     override fun observeCompletedLessonCount(): Flow<Int> =
         lessonDao.observeLessonCountByState(LessonState.Completed)
+
+    override fun observeTotalLessonCount(): Flow<Int> =
+        lessonDao.observeLessonCount()
 }

@@ -26,4 +26,6 @@ class FakeLessonRepository(lessons: List<Lesson>) : LessonRepository{
     }
 
     override fun observeCompletedLessonCount(): Flow<Int> = TODO()
+
+    override fun observeTotalLessonCount(): Flow<Int> = TODO()
 }
